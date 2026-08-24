@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"courseid\":2,\"user\":{\"id\":4,\"username\":\"learner1\",\"firstname\":\"فراگیر\",\"lastname\":\"نمونه\",\"fullname\":\"فراگیر نمونه\",\"email\":\"learner1@example.test\",\"lang\":\"fa\",\"timezone\":\"Asia/Tehran\"},\"activities\":[{\"cmid\":3,\"modname\":\"page\",\"name\":\"Golden Path: معرفی ساختار سازمانی\",\"completionstate\":1,\"complete\":true,\"timemodified\":1787584535}],\"courseCompletion\":{\"complete\":true,\"timecompleted\":1787584344}}",
+  "error": "null"
+}

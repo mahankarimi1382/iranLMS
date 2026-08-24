@@ -1,0 +1,56 @@
+{
+  "user": {
+    "id": 4,
+    "username": "learner1",
+    "firstname": "فراگیر",
+    "lastname": "نمونه",
+    "fullname": "فراگیر نمونه",
+    "email": "learner1@example.test",
+    "lang": "fa",
+    "timezone": "Asia/Tehran"
+  },
+  "courses": [
+    {
+      "id": 2,
+      "shortname": "MVP-DEMO-101",
+      "fullname": "دوره نمونه MVP",
+      "enrolled": true,
+      "progress": {
+        "totalActivities": 1,
+        "completedActivities": 1,
+        "remainingActivities": 0,
+        "progressPercent": 100,
+        "courseComplete": true,
+        "timecompleted": 1787584344
+      },
+      "activities": [
+        {
+          "cmid": 3,
+          "modname": "page",
+          "name": "Golden Path: معرفی ساختار سازمانی",
+          "completionstate": 1,
+          "complete": true,
+          "timemodified": 1787584535
+        }
+      ],
+      "certificate": {
+        "available": true,
+        "issued": true,
+        "certificate": {
+          "id": 1,
+          "cmid": 2,
+          "name": "گواهی پایان دوره نمونه MVP"
+        },
+        "issue": {
+          "id": 1,
+          "code": "1zTQSBTnjr",
+          "timecreated": 1787584343
+        },
+        "verifyUrl": "http://localhost:8080/mod/customcert/verify_certificate.php?contextid=14&code=1zTQSBTnjr"
+      }
+    }
+  ],
+  "dashboard": {
+    "courseCount": 1
+  }
+}

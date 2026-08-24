@@ -1,0 +1,5 @@
+{
+  "exception": "core\\exception\\required_capability_exception",
+  "errorcode": "nopermissions",
+  "message": "متأسفیم، در حال حاضر شما مجوز انجام این کار را ندارید (دیدن نمره‌های دیگران)"
+}

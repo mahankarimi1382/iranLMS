@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"courseid\":2,\"learners\":[{\"id\":4,\"username\":\"learner1\",\"firstname\":\"فراگیر\",\"lastname\":\"نمونه\",\"fullname\":\"فراگیر نمونه\",\"email\":\"learner1@example.test\",\"lang\":\"fa\",\"timezone\":\"Asia/Tehran\"}]}",
+  "error": "null"
+}

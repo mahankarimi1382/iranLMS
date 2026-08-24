@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"user\":{\"id\":2,\"username\":\"admin\",\"firstname\":\"مدیر\",\"lastname\":\"کاربر\",\"fullname\":\"مدیر کاربر\",\"email\":\"admin@example.test\",\"lang\":\"fa\",\"timezone\":\"99\"},\"roles\":{\"isAdmin\":true,\"isOrganizationManager\":true,\"isTeacher\":true,\"isLearner\":false},\"primaryRole\":\"admin\",\"teacherCourses\":[],\"learnerCourses\":[],\"organization\":{\"id\":2,\"name\":\"سازمان نمونه MVP\",\"idnumber\":\"org-demo-mvp\"},\"allowedRoutes\":[\"/app\",\"/app/teacher\",\"/app/organization\",\"/app/admin\"],\"defaultRoute\":\"/app/admin\"}",
+  "error": "null"
+}

@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"course\":{\"id\":2,\"shortname\":\"MVP-DEMO-101\",\"fullname\":\"دوره نمونه MVP\"},\"summary\":{\"learnerCount\":1,\"completionCount\":1,\"certificateIssuedCount\":1,\"averageProgressPercent\":100},\"learners\":[{\"user\":{\"id\":4,\"username\":\"learner1\",\"firstname\":\"فراگیر\",\"lastname\":\"نمونه\",\"fullname\":\"فراگیر نمونه\",\"email\":\"learner1@example.test\",\"lang\":\"fa\",\"timezone\":\"Asia/Tehran\"},\"enrollment\":{\"enrolled\":true,\"status\":\"active\"},\"progress\":{\"totalActivities\":1,\"completedActivities\":1,\"remainingActivities\":0,\"progressPercent\":100,\"courseComplete\":true,\"timecompleted\":1787520341},\"certificate\":{\"issued\":true,\"code\":\"NzJk7SleUf\"}}]}",
+  "error": "null"
+}

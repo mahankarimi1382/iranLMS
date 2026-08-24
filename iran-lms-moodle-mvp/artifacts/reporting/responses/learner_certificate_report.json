@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"courseid\":2,\"certificate\":{\"id\":1,\"cmid\":2,\"name\":\"گواهی پایان دوره نمونه MVP\",\"available\":true},\"issue\":{\"id\":1,\"code\":\"1zTQSBTnjr\",\"timecreated\":1787584343},\"downloadUrl\":\"http://localhost:8080/mod/customcert/view.php?id=2&downloadown=1\",\"verifyUrl\":\"http://localhost:8080/mod/customcert/verify_certificate.php?contextid=14&code=1zTQSBTnjr\"}",
+  "error": "null"
+}

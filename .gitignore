@@ -1,0 +1,8 @@
+iran-lms-moodledata/
+.env
+*.env
+!.env.example
+frontend/.env
+frontend/*.env
+
+.sudo_as_admin_successful

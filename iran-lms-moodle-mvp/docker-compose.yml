@@ -1,0 +1,87 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - php
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./moodle:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - lms
+
+  php:
+    build:
+      context: ./docker/php
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      MOODLE_WWWROOT: ${MOODLE_WWWROOT:-http://localhost:8080}
+      MOODLE_FULLNAME: ${MOODLE_FULLNAME:-سامانه مدیریت یادگیری سازمانی ایران - MVP}
+      MOODLE_SHORTNAME: ${MOODLE_SHORTNAME:-Iran LMS MVP}
+      MOODLE_SUMMARY: ${MOODLE_SUMMARY:-دموی اولیه LMS سازمانی مبتنی بر Moodle برای بازار ایران}
+      MOODLE_LANG: ${MOODLE_LANG:-fa}
+      MOODLE_TIMEZONE: ${MOODLE_TIMEZONE:-Asia/Tehran}
+      MOODLE_ADMIN_USER: ${MOODLE_ADMIN_USER:-admin}
+      MOODLE_ADMIN_PASS: ${MOODLE_ADMIN_PASS:-Admin123!ChangeMe}
+      MOODLE_ADMIN_EMAIL: ${MOODLE_ADMIN_EMAIL:-admin@example.test}
+      MOODLE_TEACHER_USER: ${MOODLE_TEACHER_USER:-teacher1}
+      MOODLE_TEACHER_PASS: ${MOODLE_TEACHER_PASS:-Teacher123!ChangeMe}
+      MOODLE_LEARNER_USER: ${MOODLE_LEARNER_USER:-learner1}
+      MOODLE_LEARNER_PASS: ${MOODLE_LEARNER_PASS:-Learner123!ChangeMe}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-moodle}
+      MYSQL_USER: ${MYSQL_USER:-moodle}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-moodlepass-change-me}
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_PREFIX: ${REDIS_PREFIX:-mvp_}
+    volumes:
+      - ./moodle:/var/www/html
+      - ./scripts:/opt/project/scripts:ro
+      - moodledata:/var/moodledata
+    networks:
+      - lms
+
+  mariadb:
+    image: mariadb:10.11
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb_file_per_table=1
+      - --max_allowed_packet=64M
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass-change-me}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-moodle}
+      MYSQL_USER: ${MYSQL_USER:-moodle}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-moodlepass-change-me}
+    volumes:
+      - mariadbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - lms
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    networks:
+      - lms
+
+volumes:
+  mariadbdata:
+  moodledata:
+  redisdata:
+
+networks:
+  lms:
+    driver: bridge

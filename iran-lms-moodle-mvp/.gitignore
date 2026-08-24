@@ -1,0 +1,13 @@
+.env
+.DS_Store
+*.log
+moodledata/
+backups/
+artifacts/plugin-downloads/*.zip
+artifacts/plugin-downloads/*.tar.gz
+artifacts/api/.tokens.env
+tmp_test_completion.php
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/*.tsbuildinfo

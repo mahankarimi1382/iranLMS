@@ -1,0 +1,4 @@
+"userid","username","firstname","lastname","email","confirmed","suspended"
+"2","admin","مدیر","کاربر","admin@example.test","1","0"
+"3","teacher1","مدرس","نمونه","teacher1@example.test","1","0"
+"4","learner1","فراگیر","نمونه","learner1@example.test","1","0"

@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"user\":{\"id\":4,\"username\":\"learner1\",\"firstname\":\"فراگیر\",\"lastname\":\"نمونه\",\"fullname\":\"فراگیر نمونه\",\"email\":\"learner1@example.test\",\"lang\":\"fa\",\"timezone\":\"Asia/Tehran\"},\"roles\":{\"isAdmin\":false,\"isOrganizationManager\":false,\"isTeacher\":false,\"isLearner\":true},\"primaryRole\":\"student\",\"teacherCourses\":[],\"learnerCourses\":[{\"id\":2,\"shortname\":\"MVP-DEMO-101\",\"fullname\":\"دوره نمونه MVP\"}],\"organization\":{\"id\":2,\"name\":\"سازمان نمونه MVP\",\"idnumber\":\"org-demo-mvp\"},\"allowedRoutes\":[\"/app\",\"/app/student\"],\"defaultRoute\":\"/app/student\"}",
+  "error": "null"
+}

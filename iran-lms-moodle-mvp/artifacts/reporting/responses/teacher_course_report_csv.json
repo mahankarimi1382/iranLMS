@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"filename\":\"teacher-course-report-MVP-DEMO-101.csv\",\"mime\":\"text/csv\",\"content\":\"userid,username,fullname,enrolled,progress_percent,course_complete,certificate_issued,certificate_code\\n4,learner1,\\\"فراگیر نمونه\\\",1,100,1,1,1zTQSBTnjr\\n\"}",
+  "error": "null"
+}

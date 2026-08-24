@@ -1,0 +1,24 @@
+test,expected,ok,details
+admin_token,token,yes,"token received"
+admin_current_user,admin,yes,"admin"
+admin_role,admin,yes,"admin"
+admin_redirect,/app/admin,yes,"/app/admin"
+admin_can_admin_route,allowed,yes,{"isAdmin":true;"isOrganizationManager":true;"isTeacher":true;"isLearner":false}
+teacher_token,token,yes,"token received"
+teacher_current_user,teacher1,yes,"teacher1"
+teacher_role,organization,yes,"organization"
+teacher_redirect,/app/organization,yes,"/app/organization"
+teacher_is_orgmanager,true,yes,{"isAdmin":false;"isOrganizationManager":true;"isTeacher":true;"isLearner":false}
+teacher_cannot_admin_route,blocked,yes,{"isAdmin":false;"isOrganizationManager":true;"isTeacher":true;"isLearner":false}
+learner_token,token,yes,"token received"
+learner_current_user,learner1,yes,"learner1"
+learner_role,student,yes,"student"
+learner_redirect,/app/student,yes,"/app/student"
+learner_cannot_teacher_route,blocked,yes,{"isAdmin":false;"isOrganizationManager":false;"isTeacher":false;"isLearner":true}
+learner_cannot_org_route,blocked,yes,{"isAdmin":false;"isOrganizationManager":false;"isTeacher":false;"isLearner":true}
+learner_cannot_admin_route,blocked,yes,{"isAdmin":false;"isOrganizationManager":false;"isTeacher":false;"isLearner":true}
+bad_password,error,yes,{"error":"ورود نامعتبر، لطفاً دوباره سعی کنید.";"errorcode":"invalidlogin";"stacktrace":null;"debuginfo":null;"reproductionlink":null}
+invalid_token,error,yes,{"exception":"core\\exception\\moodle_exception";"errorcode":"invalidtoken";"message":"Invalid token - token not found"}
+learner_teacher_api_denied,nopermissions,yes,{"exception":"core\\exception\\required_capability_exception";"errorcode":"nopermissions";"message":"متأسفیم، در حال حاضر شما مجوز انجام این کار را ندارید (دیدن نمره‌های دیگران)"}
+learner_org_api_denied,nopermissions,yes,{"exception":"core\\exception\\required_capability_exception";"errorcode":"nopermissions";"message":"متأسفیم، در حال حاضر شما مجوز انجام این کار را ندارید (مدیریت طبقه‌ها)"}
+teacher_admin_api_denied,nopermissions,yes,{"exception":"core\\exception\\required_capability_exception";"errorcode":"nopermissions";"message":"متأسفیم، در حال حاضر شما مجوز انجام این کار را ندارید (تغییر پیکربندی سایت)"}

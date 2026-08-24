@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "data": "{\"organization\":{\"id\":2,\"name\":\"سازمان نمونه MVP\",\"idnumber\":\"org-demo-mvp\"},\"branch\":{\"id\":3,\"name\":\"شعبه مرکزی\",\"idnumber\":\"org-demo-mvp-central\"},\"cohort\":{\"id\":2,\"idnumber\":\"org-demo-learners\",\"memberCount\":1},\"courseCount\":1}",
+  "error": "null"
+}

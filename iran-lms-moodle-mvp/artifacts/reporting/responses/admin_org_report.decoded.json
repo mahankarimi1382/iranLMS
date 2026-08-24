@@ -1,0 +1,42 @@
+{
+  "organization": {
+    "id": 2,
+    "name": "سازمان نمونه MVP",
+    "idnumber": "org-demo-mvp"
+  },
+  "summary": {
+    "learnerCount": 1,
+    "teacherCount": 1,
+    "courseCount": 1,
+    "enrollmentCount": 1,
+    "completionCount": 1,
+    "certificateIssuedCount": 1,
+    "averageProgressPercent": 100
+  },
+  "courses": [
+    {
+      "courseid": 2,
+      "shortname": "MVP-DEMO-101",
+      "fullname": "دوره نمونه MVP",
+      "learnerCount": 1,
+      "teacherCount": 1,
+      "completionCount": 1,
+      "certificateIssuedCount": 1,
+      "averageProgressPercent": 100
+    }
+  ],
+  "cohorts": [
+    {
+      "id": 2,
+      "name": "MVP Demo Learners - شعبه مرکزی",
+      "idnumber": "org-demo-learners",
+      "memberCount": 1
+    },
+    {
+      "id": 3,
+      "name": "MVP Demo Managers - شعبه مرکزی",
+      "idnumber": "org-demo-managers",
+      "memberCount": 1
+    }
+  ]
+}
