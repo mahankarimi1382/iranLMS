@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="stitch-screen-id" content="10-teacher-learners">
+  <meta name="stitch-source-route" content="/app/teacher/learners">
+  <title>Learners مدرس | Iran LMS MVP</title>
+  <style>
+:root {
+  color-scheme: light;
+  direction: rtl;
+  font-family: Vazirmatn, IRANSansX, Tahoma, "Segoe UI", Arial, sans-serif;
+  --navy: #162033;
+  --navy-2: #243b61;
+  --blue: #0f4c81;
+  --teal: #29a3a3;
+  --ink: #172033;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --surface: #ffffff;
+  --canvas: #f3f6fb;
+  --success: #027a48;
+  --success-bg: #ecfdf3;
+  --warning: #b54708;
+  --warning-bg: #fff7ed;
+  --danger: #9b1c1c;
+  --danger-bg: #fff0f0;
+  --radius: 20px;
+  --shadow: 0 10px 35px rgba(16, 24, 40, .08);
+}
+* { box-sizing: border-box; }
+html { background: var(--canvas); }
+body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--ink); background: var(--canvas); }
+button, input, select { font: inherit; }
+a { color: var(--blue); text-decoration: none; }
+button, .button {
+  min-height: 42px; border: 0; border-radius: 12px; padding: 9px 16px;
+  background: var(--blue); color: white; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+button.secondary, .button.secondary { background: white; color: var(--blue); border: 1px solid #b8c9dd; }
+button.ghost, .button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--line); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(41, 163, 163, .32); outline-offset: 2px;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.app-shell {
+  min-height: 100vh; display: grid;
+  grid-template-columns: 282px minmax(0, 1fr); grid-template-rows: 74px minmax(0, 1fr);
+  grid-template-areas: "header header" "sidebar main";
+}
+.app-header {
+  grid-area: header; background: white; border-bottom: 1px solid var(--line); padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  color: white; font-size: 17px; font-weight: 900; background: linear-gradient(135deg, var(--blue), var(--teal));
+  box-shadow: 0 7px 16px rgba(15, 76, 129, .22); flex: 0 0 auto;
+}
+.brand-copy { line-height: 1.35; }
+.brand-copy strong { display: block; color: var(--navy); font-size: 15px; }
+.brand-copy small { color: #718096; }
+.user-box { display: flex; align-items: center; gap: 10px; }
+.user-copy { line-height: 1.35; text-align: left; }
+.user-copy strong { display: block; font-size: 14px; }
+.user-copy small { color: var(--muted); direction: ltr; unicode-bidi: embed; }
+.avatar {
+  width: 39px; height: 39px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 900; background: #e6fffa; color: #09706b; border: 1px solid #9ae6b4;
+}
+.badge, .status {
+  display: inline-flex; align-items: center; justify-content: center; width: fit-content;
+  border-radius: 999px; padding: 4px 10px; font-weight: 900; font-size: 12px; white-space: nowrap;
+}
+.badge { background: #e6fffa; color: #09706b; border: 1px solid #9ae6b4; direction: ltr; }
+.status.ok { background: var(--success-bg); color: var(--success); border: 1px solid #abefc6; }
+.status.warn { background: var(--warning-bg); color: var(--warning); border: 1px solid #fed7aa; }
+.status.info { background: #eff6ff; color: #1d4e89; border: 1px solid #bfdbfe; }
+.sidebar {
+  grid-area: sidebar; background: var(--navy); color: white; padding: 18px; overflow-y: auto;
+  position: sticky; top: 74px; height: calc(100vh - 74px);
+}
+.sidebar-title { font-size: 11px; color: #8fa7cc; margin: 3px 12px 10px; font-weight: 800; }
+.sidebar nav { display: flex; flex-direction: column; gap: 6px; }
+.sidebar a {
+  color: #dbe7ff; min-height: 42px; padding: 10px 12px; border-radius: 10px;
+  font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.sidebar a::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #54709c; flex: 0 0 auto; }
+.sidebar a.active, .sidebar a:hover { background: var(--navy-2); color: white; }
+.sidebar a.active::after { background: #5eead4; box-shadow: 0 0 0 4px rgba(94,234,212,.12); }
+.main-content { grid-area: main; padding: 24px; min-width: 0; overflow: hidden; }
+.page-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.page-title h1 { margin: 0; color: var(--blue); font-size: clamp(24px, 2vw, 31px); line-height: 1.35; }
+.page-title p { margin: 6px 0 0; color: #5d6b82; }
+.page-actions { display: flex; gap: 9px; flex-wrap: wrap; flex: 0 0 auto; }
+.panel, .card, .stat-card, .state-box {
+  background: white; border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.panel-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.panel-header h2, .card h2, .card h3 { margin: 0; color: var(--navy); font-size: 18px; }
+.panel-header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stats-grid.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-card { margin: 0; border: 1px solid var(--line); box-shadow: 0 8px 20px rgba(16,24,40,.05); min-height: 126px; }
+.stat-card span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 9px; }
+.stat-card strong { display: block; font-size: 28px; line-height: 1.25; color: var(--blue); }
+.stat-card small { display: block; margin-top: 7px; color: #718096; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.course-card { position: relative; overflow: hidden; }
+.course-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--blue), var(--teal)); }
+.course-code, .ltr { direction: ltr; unicode-bidi: embed; display: inline-block; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.meta-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.meta-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 9px; }
+.meta-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.meta-list span { color: var(--muted); }
+.table-wrap { overflow-x: auto; background: white; border-radius: 16px; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; min-width: 780px; }
+th, td { padding: 13px 15px; text-align: right; border-bottom: 1px solid #edf2f7; vertical-align: middle; }
+th { background: #f8fafc; color: #475569; font-size: 12px; white-space: nowrap; }
+td { font-size: 14px; }
+tr:last-child td { border-bottom: 0; }
+.row-title { font-weight: 800; color: var(--navy); }
+.row-subtitle { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.progress {
+  height: 27px; min-width: 125px; background: #e2e8f0; border-radius: 999px;
+  position: relative; overflow: hidden; direction: ltr;
+}
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); }
+.progress b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: #0f172a; }
+.actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+.actions.compact { margin: 0; }
+.actions.compact .button, .actions.compact button { min-height: 34px; padding: 6px 11px; font-size: 12px; }
+.form-control { display: grid; gap: 6px; min-width: 230px; }
+.form-control label { font-size: 13px; font-weight: 800; color: #334155; }
+input, select {
+  width: 100%; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 11px; background: white;
+  color: var(--ink); padding: 9px 12px;
+}
+.toolbar { display: flex; justify-content: space-between; align-items: end; gap: 14px; flex-wrap: wrap; margin-bottom: 15px; }
+.state-box { display: flex; align-items: center; gap: 12px; }
+.note { border-right: 4px solid var(--teal); background: #f0fdfa; padding: 13px 15px; border-radius: 11px; color: #285e61; }
+.note.warning { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+.certificate { background: linear-gradient(145deg, #fff, #f0fdfa); border: 1px solid #b8e4df; }
+.certificate-mark { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #d9f7f3; color: #087d74; font-size: 25px; }
+.certificate-body { display: flex; gap: 15px; align-items: flex-start; }
+.certificate-body h2 { margin: 0 0 5px; }
+.certificate-body p { color: var(--muted); margin: 0; }
+.activity-list { list-style: none; padding: 0; margin: 0; }
+.activity-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.activity-list li:last-child { border-bottom: 0; }
+.activity-main { display: flex; align-items: center; gap: 11px; }
+.activity-icon { width: 38px; height: 38px; border-radius: 11px; background: #eff6ff; color: var(--blue); display: grid; place-items: center; font-weight: 900; }
+.code-block { direction: ltr; text-align: left; unicode-bidi: embed; background: #0f172a; color: #d1e7ff; border-radius: 12px; padding: 16px; overflow: auto; font: 12px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.mobile-menu { display: none; width: 42px; height: 42px; padding: 0; font-size: 20px; }
+.toast { position: fixed; left: 20px; bottom: 20px; background: var(--navy); color: white; border-radius: 12px; padding: 12px 16px; box-shadow: var(--shadow); z-index: 50; display: none; }
+.toast.show { display: block; }
+.login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(330px, 470px) minmax(0, 1fr); background: linear-gradient(135deg, #0f4c81, #29a3a3); }
+.login-side { padding: clamp(28px, 6vw, 84px); display: flex; flex-direction: column; justify-content: space-between; color: white; }
+.login-side .brand-copy strong, .login-side .brand-copy small { color: white; }
+.login-message { max-width: 590px; margin: auto 0; }
+.login-message h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.45; margin: 0 0 14px; }
+.login-message p { font-size: 17px; line-height: 1.9; color: #e5f5ff; }
+.login-form-area { background: rgba(255,255,255,.98); display: grid; place-items: center; padding: 24px; }
+.login-card { width: min(420px, 100%); background: white; border-radius: 22px; padding: 32px; box-shadow: 0 20px 70px rgba(0,0,0,.18); }
+.login-card h1 { margin: 0; color: var(--blue); font-size: 27px; }
+.login-card > p { margin: 8px 0 24px; color: #5d6b82; line-height: 1.7; }
+.login-card .form-control { margin-bottom: 15px; }
+.login-card button[type=submit] { width: 100%; margin-top: 4px; }
+.hint { margin-top: 17px; padding: 12px; border-radius: 10px; background: #f8fafc; color: #718096; font-size: 12px; line-height: 1.8; }
+.error-panel { max-width: 650px; margin: 9vh auto; text-align: center; }
+.error-code { font-size: 80px; line-height: 1; font-weight: 900; color: #d9e2ef; margin-bottom: 15px; direction: ltr; }
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-grid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .login-page { grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; grid-template-rows: 68px minmax(0, 1fr); grid-template-areas: "header" "main"; }
+  .app-header { padding: 0 14px; }
+  .sidebar { display: none; position: fixed; inset: 68px 0 0 auto; width: min(310px, 86vw); height: calc(100vh - 68px); z-index: 30; top: 68px; box-shadow: -16px 0 40px rgba(0,0,0,.2); }
+  body.nav-open .sidebar { display: block; }
+  .mobile-menu { display: inline-grid; place-items: center; }
+  .main-content { padding: 15px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .login-page { display: block; background: #f3f6fb; padding: 20px; }
+  .login-side { min-height: auto; border-radius: 22px 22px 0 0; padding: 28px; background: linear-gradient(135deg, #0f4c81, #29a3a3); }
+  .login-message { margin-top: 45px; }
+  .login-message h2 { font-size: 27px; }
+  .login-side footer { display: none; }
+  .login-form-area { border-radius: 0 0 22px 22px; padding: 20px; }
+  .login-card { box-shadow: none; padding: 18px 6px 6px; }
+}
+@media (max-width: 620px) {
+  .brand-copy small, .user-copy, .app-header .badge { display: none; }
+  .page-title { align-items: flex-start; flex-direction: column; }
+  .stats-grid, .stats-grid.six { grid-template-columns: 1fr; }
+  .panel, .card, .stat-card { border-radius: 16px; padding: 17px; }
+  .toolbar { align-items: stretch; flex-direction: column; }
+  .form-control { width: 100%; min-width: 0; }
+  .certificate-body { flex-direction: column; }
+  .login-page { padding: 0; }
+  .login-side, .login-form-area { border-radius: 0; }
+}
+</style>
+</head>
+<body data-screen="10-teacher-learners" data-route="/app/teacher/learners" data-component="TeacherLearners" data-role="teacher">
+<!--
+  GOOGLE STITCH REDESIGN HANDOFF
+  React route: /app/teacher/learners
+  React component: TeacherLearners
+  Required role/context: teacher
+  State represented: normal / populated with repository evidence data
+  This is a standalone visual reference. Preserve every visible field, action and state contract.
+-->
+<a class="sr-only" href="#main-content">رفتن به محتوای اصلی</a>
+<div class="app-shell">
+<header class="app-header">
+  <div class="brand">
+    <button class="mobile-menu" data-mobile-menu aria-label="باز کردن منو">☰</button>
+    <div class="brand-mark" aria-hidden="true">LMS</div>
+    <div class="brand-copy"><strong>Iran LMS MVP</strong><small>زیرساخت احراز هویت React</small></div>
+  </div>
+  <div class="user-box">
+    <div class="user-copy"><strong>مدرس نمونه</strong><small>teacher1</small></div>
+    <div class="avatar" aria-hidden="true">م ن</div>
+    <span class="badge">organization</span>
+    <button class="secondary" data-demo-action="عملکرد موجود: پاک‌کردن نشست و انتقال به /login">خروج</button>
+  </div>
+</header>
+<aside class="sidebar"><div class="sidebar-title">منوی دسترسی بر اساس نقش Moodle</div><nav aria-label="منوی اصلی"><a href="#" class=""  data-demo-action="مسیر واقعی React: /app"><span>خانه</span></a><a href="#" class=""  data-demo-action="مسیر واقعی React: /app/teacher"><span>Dashboard مدرس</span></a><a href="#" class=""  data-demo-action="مسیر واقعی React: /app/teacher/courses"><span>My Courses</span></a><a href="#" class="active" aria-current="page" data-demo-action="مسیر واقعی React: /app/teacher/learners"><span>Learners</span></a><a href="#" class=""  data-demo-action="مسیر واقعی React: /app/teacher/reports"><span>Reports</span></a><a href="#" class=""  data-demo-action="مسیر واقعی React: /app/organization"><span>Dashboard سازمان</span></a><a href="#" class=""  data-demo-action="مسیر واقعی React: /app/organization/learners"><span>Learners سازمان</span></a><a href="#" class=""  data-demo-action="مسیر واقعی React: /app/organization/courses"><span>Courses سازمان</span></a><a href="#" class=""  data-demo-action="مسیر واقعی React: /app/organization/reports"><span>Reports سازمان</span></a></nav></aside>
+<main class="main-content" id="main-content"><header class="page-title"><div><h1>Learners</h1><p>وضعیت فراگیران دوره انتخاب‌شده</p></div></header><section class="panel"><div class="panel-header"><div><h2>فراگیران دوره</h2><p>اطلاعات نقش، پیشرفت و گواهی از گزارش مدرس</p></div></div><div class="toolbar"><div class="form-control"><label for="course">انتخاب دوره</label><select id="course"><option>دوره نمونه MVP — MVP-DEMO-101</option></select></div><span class="status info">۱ فراگیر</span></div><div class="table-wrap"><table style="min-width:1180px"><thead><tr><th scope="col">فراگیر</th><th scope="col">ایمیل</th><th scope="col">ثبت‌نام</th><th scope="col">پیشرفت</th><th scope="col">فعالیت‌ها</th><th scope="col">تکمیل دوره</th><th scope="col">گواهی</th><th scope="col">کد گواهی</th></tr></thead><tbody><tr><td><span class="row-title">فراگیر نمونه</span><span class="row-subtitle ltr">learner1</span></td><td><span class="ltr">learner1@example.test</span></td><td><span class="status ok">active</span></td><td><div class="progress" aria-label="پیشرفت 100 درصد"><span style="width:100%"></span><b>100٪</b></div></td><td>۱ از ۱</td><td><span class="status ok">تکمیل</span></td><td><span class="status ok">صادر شده</span></td><td><span class="course-code">NzJk7SleUf</span></td></tr></tbody></table></div></section></main>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const menu = document.querySelector('[data-mobile-menu]');
+  if (menu) menu.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  document.querySelectorAll('[data-demo-action]').forEach((element) => {
+    element.addEventListener('click', (event) => {
+      if (element.getAttribute('href') === '#') event.preventDefault();
+      const toast = document.querySelector('.toast');
+      if (!toast) return;
+      toast.textContent = element.getAttribute('data-demo-action') || 'این کنترل در React به API واقعی متصل می‌شود.';
+      toast.classList.add('show');
+      window.setTimeout(() => toast.classList.remove('show'), 2600);
+    });
+  });
+  const csvButton = document.querySelector('[data-download-csv]');
+  if (csvButton) csvButton.addEventListener('click', () => {
+    const content = 'userid,username,fullname,enrolled,progress_percent,course_complete,certificate_issued,certificate_code\n4,learner1,"فراگیر نمونه",1,100,1,1,NzJk7SleUf\n';
+    const blob = new Blob(['\ufeff' + content], {type: 'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = 'teacher-course-report-MVP-DEMO-101.csv'; anchor.click();
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+﻿order,file,route,react_component,role_context,title,description,source_status
+1,screens/01-login.html,/login,LoginPage,student,ورود به LMS سازمانی,ورود با نام کاربری و رمز عبور Moodle,present source
+2,screens/02-home.html,/app,HomePage,admin,خانه,App Shell و نقش‌های کاربر,present source
+3,screens/03-student-dashboard.html,/app/student,StudentDashboard,student,Dashboard فراگیر,خلاصه دوره، پیشرفت و گواهی,App.tsx route + types/API evidence; role page module missing from checkout
+4,screens/04-student-courses.html,/app/student/courses,StudentCourses,student,My Courses,فهرست دوره‌های فراگیر,App.tsx route + types/API evidence; role page module missing from checkout
+5,screens/05-student-course-detail.html,/app/student/courses/:courseId,StudentCourseView,student,جزئیات دوره فراگیر,محتوا، فعالیت، پیشرفت و گواهی دوره,App.tsx route + types/API evidence; role page module missing from checkout
+6,screens/06-student-progress.html,/app/student/progress,StudentProgress,student,Progress,پیشرفت فعالیت‌ها و دوره‌ها,App.tsx route + types/API evidence; role page module missing from checkout
+7,screens/07-student-certificates.html,/app/student/certificates,StudentCertificates,student,Certificates,گواهی‌های فراگیر,App.tsx route + types/API evidence; role page module missing from checkout
+8,screens/08-teacher-dashboard.html,/app/teacher,TeacherDashboard,teacher,Dashboard مدرس,خلاصه دوره و فراگیران,App.tsx route + types/API evidence; role page module missing from checkout
+9,screens/09-teacher-courses.html,/app/teacher/courses,TeacherCourses,teacher,My Courses مدرس,فهرست دوره‌های تدریس,App.tsx route + types/API evidence; role page module missing from checkout
+10,screens/10-teacher-learners.html,/app/teacher/learners,TeacherLearners,teacher,Learners مدرس,فهرست و پیشرفت فراگیران,App.tsx route + types/API evidence; role page module missing from checkout
+11,screens/11-teacher-reports.html,/app/teacher/reports,TeacherReports,teacher,Reports مدرس,گزارش دوره و CSV,App.tsx route + types/API evidence; role page module missing from checkout
+12,screens/12-organization-dashboard.html,/app/organization,OrganizationDashboard,organization,Dashboard سازمان,خلاصه شاخص‌های سازمان,App.tsx route + types/API evidence; role page module missing from checkout
+13,screens/13-organization-learners.html,/app/organization/learners,OrganizationLearners,organization,Learners سازمان,آمار اعضا و cohortها,App.tsx route + types/API evidence; role page module missing from checkout
+14,screens/14-organization-courses.html,/app/organization/courses,OrganizationCourses,organization,Courses سازمان,عملکرد دوره‌های سازمان,App.tsx route + types/API evidence; role page module missing from checkout
+15,screens/15-organization-reports.html,/app/organization/reports,OrganizationReports,organization,Reports سازمان,گزارش دوره و cohort,App.tsx route + types/API evidence; role page module missing from checkout
+16,screens/16-admin-dashboard.html,/app/admin,AdminDashboard,admin,Dashboard ادمین,خلاصه مدیریتی سامانه,App.tsx route + types/API evidence; role page module missing from checkout
+17,screens/17-admin-organizations.html,/app/admin/organizations,AdminOrganizations,admin,Organizations,مشخصات سازمان و cohortها,App.tsx route + types/API evidence; role page module missing from checkout
+18,screens/18-admin-users.html,/app/admin/users,AdminUsers,admin,Users,خلاصه کاربران و گروه‌ها,App.tsx route + types/API evidence; role page module missing from checkout
+19,screens/19-admin-courses.html,/app/admin/courses,AdminCourses,admin,Courses ادمین,عملکرد دوره‌ها,App.tsx route + types/API evidence; role page module missing from checkout
+20,screens/20-admin-reports.html,/app/admin/reports,AdminReports,admin,Reports ادمین,گزارش دوره و cohort,App.tsx route + types/API evidence; role page module missing from checkout
+21,screens/21-unauthorized.html,/app/unauthorized,UnauthorizedPage,student,دسترسی غیرمجاز,حالت منع دسترسی,present source
