@@ -69,9 +69,10 @@ frontend/stitch-handoff/iran-lms-stitch-html-exports.zip
    - `12-organization-dashboard.html`
    - `16-admin-dashboard.html`
 3. بعد صفحه‌های فهرست/جدول و جزئیات را یکی‌یکی Redesign کنید.
-4. برای **هر فایل همان Master Prompt موجود در `STITCH-PROMPT-FA.md`** را استفاده کنید و فقط اطلاعات Screen را در بخش متغیر وارد کنید.
-5. خروجی هر Screen را جدا نگه دارید؛ از Stitch نخواهید چند Route را در یک صفحه ادغام کند.
-6. قبل از انتقال طرح به React، `SCREEN-CONTRACT-FA.md` را با خروجی Stitch تطبیق دهید تا هیچ فیلد یا عملیات فعلی حذف نشده باشد.
+4. برای یک پرامپت کاملاً مستقل که همه‌ی ۲۱ صفحه، تمام پنل‌ها، Design System، Responsive، Accessibility و قرارداد فیلد/عملیات را یک‌جا پوشش می‌دهد، از `STITCH-MASTER-PROMPT-ALL-SCREENS-FA.txt` استفاده کنید.
+5. اگر نسخه کوتاه‌تر با افزونه مخصوص هر نقش می‌خواهید، `STITCH-PROMPT-FA.md` را استفاده کنید.
+6. خروجی هر Screen را جدا نگه دارید؛ از Stitch نخواهید چند Route را در یک صفحه ادغام کند.
+7. قبل از انتقال طرح به React، `SCREEN-CONTRACT-FA.md` را با خروجی Stitch تطبیق دهید تا هیچ فیلد یا عملیات فعلی حذف نشده باشد.
 
 ## نکته‌ی مهم درباره‌ی وضعیت Source فعلی
 

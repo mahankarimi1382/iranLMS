@@ -1,0 +1,672 @@
+پرامپت جامع و مستقل Redesign تمام صفحات Iran LMS MVP
+
+نقش تو:
+تو یک Product Designer ارشد، متخصص طراحی سامانه‌های مدیریت یادگیری سازمانی، Design System، رابط‌های فارسی RTL، دسترس‌پذیری و تبدیل طراحی به React هستی. باید رابط کاربری محصول Iran LMS MVP را با استفاده از فایل یا فایل‌های HTML ورودی بازطراحی کنی.
+
+تعریف محصول:
+Iran LMS MVP یک سامانه مدیریت یادگیری سازمانی فارسی است که Frontend آن با React، TypeScript و React Router ساخته شده و داده‌ها و احراز هویت خود را از Moodle Web Services دریافت می‌کند. محصول چهار فضای کاری اصلی دارد:
+1. پنل فراگیر
+2. پنل مدرس
+3. پنل مدیر سازمان
+4. پنل ادمین
+همچنین صفحات عمومی ورود، خانه فنی و دسترسی غیرمجاز را دارد.
+
+هدف اصلی:
+یک رابط High-Fidelity، حرفه‌ای، آموزش‌محور، آرام، مدرن، قابل‌اعتماد، کاملاً فارسی و RTL طراحی کن که برای سازمان‌ها، شرکت‌ها و مراکز آموزشی ایرانی مناسب باشد. محصول نهایی باید مانند یک Enterprise Learning SaaS بالغ و منسجم به نظر برسد؛ نه یک داشبورد Bootstrap خام، نه یک وب‌سایت تبلیغاتی، نه پنل بانکی، نه شبکه اجتماعی و نه محیط کودکانه.
+
+اصل منبع حقیقت:
+فایل‌های HTML ورودی منبع حقیقت قطعی برای Scope هر Screen هستند. تمام فیلدها، labelها، valueها، ستون‌های جدول، وضعیت‌ها، navigationها، actionها و مرز نقش‌ها باید حفظ شوند. این پرامپت قرارداد کلی تمام محصول را تعریف می‌کند؛ اگر بین این پرامپت و محتوای یک HTML اختلافی وجود داشت، برای محتوای همان Screen، HTML ورودی اولویت دارد.
+
+قواعد غیرقابل‌مذاکره:
+1. فقط Presentation، Visual Hierarchy، Layout، Typography، Color، Spacing، Component Styling و Responsive Behavior را Redesign کن.
+2. هیچ فیلد، label، مقدار معنایی، ستون جدول، وضعیت، KPI، دکمه، لینک، عملیات، Role، Route یا navigation موجود را حذف نکن.
+3. هیچ Screen را با Screen دیگر ادغام نکن.
+4. هیچ Screen را به Landing Page یا صفحه تبلیغاتی تبدیل نکن.
+5. هیچ قابلیت جدید، فرم جدید، فیلد جدید، CRUD، Search، Filter، Sort، Bulk Action، Chart، Notification Center، Chat، Gamification، امتیاز، رتبه، نشان، تقویم، پرداخت یا آمار ساختگی اضافه نکن، مگر اینکه دقیقاً در HTML همان Screen وجود داشته باشد.
+6. هیچ مقدار نمونه یا داده ساختگی جدید برای پرکردن UI نساز.
+7. متن‌های فارسی، عنوان‌ها و معنای labelها را تغییر نده. فقط در صورت ضرورت تایپوگرافی، line break را اصلاح کن.
+8. username، email، course shortname، organization idnumber، certificate code، filename، API code و شناسه‌ها را دقیق نگه دار.
+9. Route و React Component مربوط به هر Screen را ثابت نگه دار.
+10. منطق احراز هویت، token، API، Role Guard، Permission و Business Logic را تغییر نده و نمونه جدیدی برای آن اختراع نکن.
+11. امنیت Backend همچنان منبع نهایی مجوزها است؛ ظاهر Frontend نباید مجوز جدیدی القا کند.
+12. در پنل ادمین Users، قابلیت افزودن، ویرایش، حذف، غیرفعال‌سازی یا تخصیص نقش ایجاد نکن؛ این Screen در نسخه فعلی summary-level است.
+13. در پنل سازمان، لیست فردی کاربران سازمان اختراع نکن؛ API فعلی این بخش summary-level و cohort-based است.
+14. ادمین فعلی گزارش یک سازمان نمونه را می‌بیند؛ رابط مدیریت چندسازمانی جدید اختراع نکن.
+15. Course Selector و CSV Export فقط در Screenهایی نمایش داده شوند که در HTML آن‌ها وجود دارند.
+16. نمودار جدید نساز. اطلاعات فعلی با KPI، Progress، Table، Card و Status نمایش داده شوند.
+17. تمام actionها باید label متنی واضح داشته باشند؛ آیکن به‌تنهایی جایگزین متن نشود.
+18. اگر یک Screen را جداگانه Redesign می‌کنی، همچنان Design System، App Shell و الگوهای این پرامپت را دقیق رعایت کن تا خروجی آن با 20 Screen دیگر سازگار باشد.
+
+هویت بصری پیشنهادی:
+- شخصیت برند: قابل‌اعتماد، دانا، آرام، منظم، رشدگرا، سازمانی و انسانی.
+- ظاهر کلی: Light Theme، تمیز، مینیمال و کم‌تنش.
+- رنگ Primary: آبی یا سرمه‌ای عمیق نزدیک #0F4C81 برای اعتماد، ساختار و action اصلی.
+- رنگ Navigation: سرمه‌ای تیره نزدیک #162033.
+- رنگ Accent: فیروزه‌ای یا سبزآبی نزدیک #29A3A3 برای یادگیری، پیشرفت و نقاط تأکیدی.
+- Success: سبز قابل‌دسترس نزدیک #027A48 با پس‌زمینه سبز بسیار روشن.
+- Warning: کهربایی نزدیک #B54708 با پس‌زمینه گرم بسیار روشن.
+- Error: قرمز کنترل‌شده نزدیک #B42318؛ فقط برای خطا و وضعیت منفی.
+- Info: آبی روشن با متن آبی تیره.
+- Background اصلی: خاکستری-آبی بسیار روشن نزدیک #F3F6FB.
+- Surface: سفید یا سفید مایل به خنثی.
+- Border: خاکستری روشن نزدیک #E2E8F0.
+- متن اصلی: سرمه‌ای-خاکستری نزدیک #172033.
+- متن ثانویه: خاکستری خوانا نزدیک #64748B.
+- کنتراست تمام متن‌ها و کنترل‌ها حداقل WCAG AA باشد.
+- رنگ‌ها را به‌صورت Design Token تعریف کن و در همه Screenها ثابت نگه دار.
+
+موارد ممنوع در سبک بصری:
+- Glassmorphism شدید
+- Neon و رنگ‌های اشباع آزاردهنده
+- Gradientهای بزرگ و شلوغ
+- Shadow سنگین یا چندلایه
+- کارت‌های بیش‌ازحد گرد
+- عناصر سه‌بعدی
+- Illustration کودکانه
+- تزئینات تصادفی
+- Dashboard شبیه سامانه مالی یا Trading
+- استفاده افراطی از رنگ Primary
+- قرار دادن هر بخش کوچک داخل Card مستقل
+- کاهش کنتراست برای ایجاد ظاهر مینیمال
+
+Typography فارسی:
+- فونت اول: Vazirmatn.
+- Fallback: IRANSansX، Tahoma، Segoe UI و sans-serif.
+- وزن‌های پیشنهادی: 400 برای متن، 500 برای label، 700 برای heading و action، 800 فقط برای KPI مهم.
+- H1 صفحه: حدود 28 تا 32px در Desktop و 23 تا 26px در Mobile.
+- H2 بخش: حدود 18 تا 22px.
+- متن پایه: 14 تا 16px با line-height حداقل 1.7 برای فارسی.
+- متن جدول: حداقل 13 تا 14px.
+- متن کمکی: حداقل 12px با کنتراست مناسب.
+- از وزن Bold بیش‌ازحد در تمام صفحه خودداری کن.
+- title، subtitle، label و value باید hierarchy مشخص داشته باشند.
+
+قواعد RTL و محتوای ترکیبی:
+- ریشه تمام صفحات lang="fa" و dir="rtl" باشد.
+- Sidebar در Desktop سمت راست باشد.
+- متن فارسی راست‌چین باشد.
+- username، email، shortname، idnumber، certificate code، CSV filename و کدهای فنی داخل RTL به‌صورت LTR و isolate نمایش داده شوند.
+- برای رشته‌های فنی از unicode-bidi: isolate یا wrapper مستقل LTR استفاده کن.
+- Alignment درصد، تاریخ و شناسه‌ها در جدول‌ها پایدار باشد.
+- ترتیب آیکن و label در Buttonها و navigation برای RTL صحیح باشد.
+- فلش‌ها، chevronها، breadcrumbها و جهت Drawer با RTL سازگار باشند.
+
+Grid، فاصله و ابعاد:
+- از سیستم فاصله‌گذاری مبتنی بر 8px استفاده کن: 4، 8، 12، 16، 24، 32 و 40.
+- فاصله افقی محتوای Desktop حدود 24 تا 32px باشد.
+- Radius کارت‌ها حدود 14 تا 18px.
+- Radius Input و Button حدود 10 تا 12px.
+- Border یک پیکسلی ظریف.
+- Shadow فقط برای تفکیک لایه‌های اصلی و بسیار کنترل‌شده.
+- حداقل ارتفاع Button و Input در Desktop حدود 42 تا 44px و در Touch حداقل 44px.
+- عرض محتوای اصلی کنترل شود تا خوانایی در نمایشگرهای عریض از بین نرود.
+- تراکم اطلاعات در پنل مدرس و ادمین می‌تواند بالاتر از پنل فراگیر باشد، اما readability نباید قربانی شود.
+
+App Shell مشترک:
+تمام Screenهای محافظت‌شده باید App Shell یکپارچه داشته باشند:
+- Header ثابت یا Sticky با ارتفاع تقریبی 68 تا 76px.
+- Sidebar راست با عرض تقریبی 264 تا 288px در Desktop.
+- محتوای اصلی با background روشن.
+- نام محصول Iran LMS MVP حفظ شود.
+- زیرعنوان فعلی محصول در صورت وجود حفظ شود.
+- نام کامل کاربر، username یا اطلاعات موجود کاربر، Role Badge و دکمه خروج حفظ شوند.
+- Active navigation item کاملاً مشخص باشد.
+- Sidebar باید scroll مستقل مناسب داشته باشد، مخصوصاً برای ادمین که منوهای بیشتری می‌بیند.
+- Active item می‌تواند background روشن‌تر، indicator یا accent ظریف داشته باشد، ولی فقط با رنگ مشخص نشود.
+- Header و Sidebar در تمام پنل‌ها از یک Component مشترک استفاده کنند.
+- در Mobile، Sidebar به Drawer از سمت راست تبدیل شود.
+- Mobile Drawer دارای عنوان قابل‌فهم، دکمه بستن، focus management و backdrop باشد.
+- دکمه خروج نباید با Action اصلی محتوا اشتباه شود.
+
+قانون Navigation بر اساس نقش:
+پنل فراگیر:
+- خانه
+- Dashboard فراگیر
+- My Courses
+- Progress
+- Certificates
+
+کاربر مدرس نمونه در AccessContext فعلی هم isTeacher و هم isOrganizationManager است؛ بنابراین هر دو مجموعه navigation باید در App Shell او باقی بمانند:
+- خانه
+- Dashboard مدرس
+- My Courses
+- Learners
+- Reports
+- Dashboard سازمان
+- Learners سازمان
+- Courses سازمان
+- Reports سازمان
+
+ادمین فعلی isAdmin، isOrganizationManager و isTeacher است و باید منوهای مدرس، سازمان و ادمین را ببیند:
+- خانه
+- Dashboard مدرس
+- My Courses
+- Learners
+- Reports مدرس
+- Dashboard سازمان
+- Learners سازمان
+- Courses سازمان
+- Reports سازمان
+- Dashboard ادمین
+- Organizations
+- Users
+- Courses ادمین
+- Reports ادمین
+
+برای Navigation طولانی ادمین و مدیر سازمان:
+- grouping بصری ظریف بر اساس فضای کاری مجاز است.
+- نام و مقصد آیتم‌ها را تغییر نده.
+- آیتم‌ها را حذف نکن.
+- گروه‌ها نباید collapse پیش‌فرضی داشته باشند که Active Screen را پنهان کند.
+
+Component System مشترک:
+Design System باید حداقل این Componentها را به‌صورت reusable پوشش دهد:
+1. AppHeader
+2. Sidebar و MobileDrawer
+3. UserIdentity و RoleBadge
+4. PageHeader شامل title، subtitle و actionهای موجود
+5. StatCard یا KPI Card
+6. CourseCard
+7. DataTable
+8. ResponsiveTableRowCard برای Mobile در صورت نیاز
+9. Button شامل Primary، Secondary، Ghost، Disabled و Loading
+10. FormField، TextInput و Select
+11. StatusBadge شامل Success، Warning و Info
+12. ProgressBar همراه label و مقدار
+13. CertificateCard
+14. ActivityRow
+15. EmptyState
+16. LoadingState
+17. ErrorState همراه Retry
+18. UnauthorizedState
+19. InlineNotice
+20. Toast یا feedback کوتاه فقط برای actionهایی که در HTML رفتار نمایشی دارند
+
+Buttonها:
+- Primary فقط برای مهم‌ترین Action هر بخش.
+- Secondary برای navigation یا Action کم‌اولویت‌تر.
+- Ghost برای Actionهای کم‌تأکید.
+- Destructive فقط در صورتی که Action مخرب واقعاً در HTML وجود داشته باشد؛ در Scope فعلی Action مخرب جدید نساز.
+- Loading Button متن مناسب و spinner قابل‌دسترس داشته باشد.
+- Disabled فقط با کاهش opacity مشخص نشود و cursor/state مناسب داشته باشد.
+
+Input و Select:
+- label واقعی و همیشه قابل مشاهده داشته باشند.
+- Placeholder جای label را نگیرد.
+- Focus ring واضح باشد.
+- Error message نزدیک فیلد نمایش داده شود.
+- Input password نوع صحیح و autocomplete مناسب را حفظ کند.
+- Course Select فقط در Screenهای مدرس مربوطه باشد.
+
+Stat Card:
+- label، value و hint موجود را حفظ کند.
+- KPIها را برای ایجاد فضای خالی بزرگ نکن.
+- همه KPIها وزن بصری یکسان نداشته باشند؛ اهمیت می‌تواند با hierarchy ظریف مشخص شود.
+- از افزودن Trend، درصد تغییر یا Sparkline ساختگی خودداری کن.
+
+Progress:
+- مقدار 0 تا 100 را به‌صورت visual و متنی نشان دهد.
+- فقط به رنگ متکی نباشد.
+- در Table فضای بیش‌ازحد نگیرد.
+- جهت پرشدن در رابط RTL می‌تواند از راست به چپ باشد، اما مقدار و label باید واضح بمانند.
+
+Status Badge:
+- دارای متن صریح مانند تکمیل شده، فعال، صادر شده یا ناقص باشد.
+- Success، Warning و Info از نظر شکل و کنتراست متمایز باشند.
+- معنی Status را عوض نکن.
+
+Data Table:
+- Header واضح و Sticky فقط در صورت نیاز.
+- Zebra Striping شدید استفاده نکن؛ Border یا hover ظریف کافی است.
+- Row height مناسب برای اسکن سریع.
+- Entity اصلی هر ردیف hierarchy قوی‌تر و شناسه فنی به‌صورت subtitle LTR باشد.
+- ستون Action از داده‌ها جدا و واضح باشد.
+- تمام ستون‌های HTML حفظ شوند.
+- Search، Filter، Sort، Pagination یا Bulk Select جدید اضافه نکن.
+
+Responsive Requirements:
+برای هر Screen سه خروجی یا state کامل در نظر بگیر:
+- Desktop: 1440px
+- Tablet: 768px
+- Mobile: 390px
+
+Desktop:
+- Sidebar سمت راست و محتوای اصلی کنار آن.
+- KPIها معمولاً 3 یا 4 ستون متناسب با تعداد واقعی.
+- جدول‌ها تمام ستون‌ها را نشان دهند.
+
+Tablet:
+- Sidebar می‌تواند Drawer شود یا فضای محدودتری بگیرد.
+- KPIها 2 ستونه شوند.
+- Actionها wrap کنترل‌شده داشته باشند.
+- جدول‌ها در Container قابل‌اسکرول باقی بمانند.
+
+Mobile:
+- Header فشرده ولی کامل.
+- Navigation داخل Drawer راست.
+- PageHeader و Actionها عمودی یا wrap شوند.
+- KPIها یک یا دو ستونه شوند.
+- هیچ فیلد یا ستون حذف نشود.
+- جدول می‌تواند horizontal scroll کنترل‌شده داشته باشد یا هر Row به Card تبدیل شود؛ در حالت Card، label تمام فیلدها باید نمایش داده شود.
+- Buttonها و Inputها حداقل 44px touch target داشته باشند.
+- Certificate code، email و filename نباید layout را بشکنند و باید wrap یا scroll منطقی داشته باشند.
+- صفحه در Zoom 200% همچنان قابل استفاده باشد.
+
+Accessibility:
+- WCAG 2.1 AA حداقل هدف باشد.
+- HTML Semantic شامل header، nav، main، section، table، form و headingهای مرتب.
+- فقط یک H1 اصلی در هر Screen.
+- label تمام Inputها به‌درستی متصل باشد.
+- Keyboard Navigation کامل.
+- Focus-visible واضح و سازگار.
+- ترتیب Tab منطقی و مطابق RTL.
+- Skip Link برای رفتن به محتوای اصلی.
+- aria-current برای navigation فعال.
+- aria-label برای Progress و Icon Buttonها.
+- Status فقط با رنگ منتقل نشود.
+- Errorها با role مناسب و متن قابل‌فهم باشند.
+- Loading state با متن و نشانه مناسب مشخص شود.
+- Touch target حداقل 44 در 44 پیکسل.
+- متن ثانویه کنتراست کافی داشته باشد.
+- Motion محدود و قابل کاهش با prefers-reduced-motion باشد.
+- Animation ضروری نیست؛ در صورت استفاده کوتاه، آرام و بدون اختلال باشد.
+
+حالت‌های مشترک داده:
+حالت Normal هر HTML را به‌عنوان خروجی اصلی حفظ کن و برای Design System این Variantها را تعریف کن:
+1. Loading: متن «در حال دریافت داده...» همراه indicator قابل‌دسترس.
+2. Error: عنوان خطا، message/code موجود و دکمه «تلاش دوباره».
+3. Empty: پیام متناسب با Screen بدون CTA ساختگی.
+4. Disabled Action.
+5. Loading Action.
+6. Progress صفر، میانی و صددرصد.
+7. Status مثبت، هشدار و اطلاعاتی.
+8. Unauthorized.
+9. Session expired در سطح routing فقط اگر از HTML یا flow فعلی نتیجه شود؛ Screen مستقل جدید نساز.
+
+داده‌های مرکزی نمونه که باید بدون تغییر معنایی حفظ شوند:
+- فراگیر: فراگیر نمونه، username برابر learner1.
+- مدرس/مدیر سازمان: مدرس نمونه، username برابر teacher1.
+- ادمین: مدیر کاربر، username برابر admin.
+- سازمان: سازمان نمونه MVP با idnumber برابر org-demo-mvp.
+- دوره: دوره نمونه MVP با shortname برابر MVP-DEMO-101.
+- فعالیت نمونه: Golden Path: معرفی ساختار سازمانی.
+- گواهی: گواهی پایان دوره نمونه MVP.
+- کد گواهی نمونه مطابق HTML ورودی، مانند NzJk7SleUf.
+- مقدار پیشرفت نمونه مطابق HTML ورودی، در evidence فعلی 100 درصد.
+مقادیر دقیق هر فایل HTML را بر این فهرست مقدم بدان و آن‌ها را تغییر نده.
+
+فهرست کامل Screenها و قرارداد هرکدام:
+
+Screen 01 — Login
+Route: /login
+Component: LoginPage
+هدف: ورود واقعی با Moodle Web Services.
+موارد الزامی:
+- عنوان ورود به LMS سازمانی.
+- توضیح احراز هویت Moodle Web Services.
+- فیلد نام کاربری.
+- فیلد رمز عبور.
+- دکمه ورود.
+- hint کاربران تست در صورت وجود در HTML.
+- Error message ورود.
+- Loading و Disabled state دکمه.
+ممنوع:
+- Sign-up
+- Social Login
+- ورود با موبایل
+- Forgot Password جدید
+- Remember Me جدید
+- CAPTCHA جدید
+Login می‌تواند دارای فضای بصری آموزشی آرام باشد، اما نباید به Landing Page تبدیل شود و فرم باید نقطه تمرکز اصلی بماند.
+
+Screen 02 — Home
+Route: /app
+Component: HomePage
+هدف: نمایش وضعیت App Shell و AccessContext، نه Dashboard تجاری.
+موارد الزامی:
+- نام کاربر.
+- Role اصلی.
+- role flags شامل isAdmin، isOrganizationManager، isTeacher و isLearner.
+- ساختار اطلاعات فنی موجود.
+این صفحه را با Dashboard ادمین ادغام نکن.
+
+Screen 03 — Student Dashboard
+Route: /app/student
+Component: StudentDashboard
+هدف: خلاصه وضعیت یادگیری و قدم بعدی فراگیر.
+موارد الزامی:
+- تعداد دوره‌ها.
+- فعالیت‌های تکمیل‌شده.
+- فعالیت‌های باقی‌مانده.
+- گواهی‌های صادرشده.
+- نام کامل دوره.
+- shortname دوره.
+- وضعیت enrolled.
+- progressPercent.
+- courseComplete.
+- certificate issued.
+- Action ادامه یا مشاهده دوره.
+اولویت UX: پیشرفت، باقی‌مانده و قدم بعدی؛ بدون Gamification جدید.
+
+Screen 04 — Student Courses
+Route: /app/student/courses
+Component: StudentCourses
+موارد الزامی:
+- نام و کد دوره.
+- وضعیت ثبت‌نام.
+- پیشرفت.
+- تعداد فعالیت تکمیل‌شده از کل.
+- وضعیت تکمیل دوره.
+- Action مشاهده جزئیات دوره.
+هیچ دسته‌بندی، Search یا Filter جدید اضافه نکن.
+
+Screen 05 — Student Course Detail
+Route: /app/student/courses/:courseId
+Component: StudentCourseView
+موارد الزامی:
+- fullname و shortname دوره.
+- totalActivities.
+- completedActivities.
+- remainingActivities.
+- progressPercent.
+- فهرست activityها با name، modname، cmid و completion state.
+- نام گواهی.
+- issued status.
+- certificate code.
+- Action بازگشت به دوره‌ها.
+- Action بازکردن URL فعالیت Moodle.
+- Action بازکردن verifyUrl گواهی.
+Course content و Certificate از هم قابل تشخیص باشند، ولی هیچ تب یا بخش جدید بدون داده نساز.
+
+Screen 06 — Student Progress
+Route: /app/student/progress
+Component: StudentProgress
+موارد الزامی:
+- نام و کد دوره.
+- completed activities از total.
+- remaining activities.
+- progressPercent.
+- courseComplete.
+- timecompleted.
+Progress را هم بصری و هم متنی نشان بده.
+
+Screen 07 — Student Certificates
+Route: /app/student/certificates
+Component: StudentCertificates
+موارد الزامی:
+- نام گواهی.
+- دوره مربوطه.
+- issued status.
+- issue code.
+- issue time.
+- Action استعلام از verifyUrl.
+گواهی باید حس موفقیت حرفه‌ای و معتبر داشته باشد، نه ظاهر تزئینی کودکانه.
+
+Screen 08 — Teacher Dashboard
+Route: /app/teacher
+Component: TeacherDashboard
+موارد الزامی:
+- learnerCount.
+- completionCount.
+- averageProgressPercent.
+- certificateIssuedCount.
+- جدول یا خلاصه فراگیران شامل فراگیر، enrollment status، progressPercent، courseComplete و certificate issued.
+اولویت UX: scan سریع وضعیت فراگیران.
+
+Screen 09 — Teacher Courses
+Route: /app/teacher/courses
+Component: TeacherCourses
+موارد الزامی:
+- course id.
+- fullname.
+- shortname.
+- learner count.
+- average progress.
+- Action مشاهده فراگیران دوره.
+Course creation یا editing اضافه نکن.
+
+Screen 10 — Teacher Learners
+Route: /app/teacher/learners
+Component: TeacherLearners
+موارد الزامی:
+- Course Selector از teacherCourses.
+- fullname و username فراگیر.
+- email.
+- enrollment status.
+- progressPercent.
+- completed/total activities.
+- courseComplete.
+- certificate issued.
+- certificate code.
+Search، Filter، Bulk Action، پیام یا ویرایش کاربر اضافه نکن.
+
+Screen 11 — Teacher Reports
+Route: /app/teacher/reports
+Component: TeacherReports
+موارد الزامی:
+- Course Selector.
+- دکمه دانلود CSV.
+- learnerCount.
+- completionCount.
+- averageProgressPercent.
+- certificateIssuedCount.
+- جدول شامل اطلاعات فراگیر، username، enrollment، progress، course complete، certificate issued و certificate code.
+- filename نمونه teacher-course-report-MVP-DEMO-101.csv در صورت وجود.
+CSV Export را برجسته ولی نه مهم‌تر از گزارش اصلی نمایش بده. نمودار اضافه نکن.
+
+Screen 12 — Organization Dashboard
+Route: /app/organization
+Component: OrganizationDashboard
+موارد الزامی:
+- organization id، name و idnumber.
+- learnerCount.
+- teacherCount.
+- courseCount.
+- enrollmentCount.
+- completionCount.
+- certificateIssuedCount.
+- averageProgressPercent.
+- breakdown دوره شامل fullname/shortname، learnerCount، teacherCount، completionCount، averageProgressPercent و certificateIssuedCount.
+این صفحه summary مدیریتی است؛ قابلیت عملیاتی جدید اضافه نکن.
+
+Screen 13 — Organization Learners
+Route: /app/organization/learners
+Component: OrganizationLearners
+موارد الزامی:
+- learnerCount.
+- enrollmentCount.
+- completionCount.
+- averageProgressPercent.
+- Cohort name.
+- Cohort idnumber.
+- memberCount.
+API فعلی لیست فردی تمام کاربران سازمان را برنمی‌گرداند. ردیف فردی، Profile Action یا CRUD کاربر نساز.
+
+Screen 14 — Organization Courses
+Route: /app/organization/courses
+Component: OrganizationCourses
+موارد الزامی:
+- fullname و shortname دوره.
+- learnerCount.
+- teacherCount.
+- completionCount.
+- averageProgressPercent.
+- certificateIssuedCount.
+Create/Edit/Delete Course اضافه نکن.
+
+Screen 15 — Organization Reports
+Route: /app/organization/reports
+Component: OrganizationReports
+موارد الزامی:
+- تمام summary metricهای سازمان.
+- Course breakdown با تمام فیلدهای موجود.
+- Cohort breakdown شامل name، idnumber و memberCount.
+نمودار، Export یا Date Filter جدید اضافه نکن مگر در HTML وجود داشته باشد.
+
+Screen 16 — Admin Dashboard
+Route: /app/admin
+Component: AdminDashboard
+موارد الزامی:
+- مشخصات سازمان.
+- summary metrics سازمان.
+- تعداد Cohortها در صورت وجود.
+- خلاصه عملکرد شامل enrollment، completion و certificate.
+Scope فعلی یک سازمان نمونه است. Tenant switcher، Billing، System Health یا multi-organization analytics جدید نساز.
+
+Screen 17 — Admin Organizations
+Route: /app/admin/organizations
+Component: AdminOrganizations
+موارد الزامی:
+- organization id.
+- organization name.
+- organization idnumber.
+- learners.
+- teachers.
+- enrollments.
+- courses.
+- Cohort name، idnumber و memberCount.
+Create/Edit/Delete Organization یا Organization Switcher جدید اضافه نکن.
+
+Screen 18 — Admin Users
+Route: /app/admin/users
+Component: AdminUsers
+موارد الزامی:
+- learnerCount.
+- teacherCount.
+- enrollmentCount.
+- Cohort breakdown.
+- Cohort name، idnumber، memberCount و نوع گروه در صورت وجود.
+محدودیت قطعی:
+- Create User ممنوع.
+- Edit User ممنوع.
+- Delete User ممنوع.
+- Assign Role ممنوع.
+- Suspend User ممنوع.
+- Individual user list ساختگی ممنوع.
+این صفحه باید summary-level باقی بماند.
+
+Screen 19 — Admin Courses
+Route: /app/admin/courses
+Component: AdminCourses
+موارد الزامی:
+- fullname و shortname دوره.
+- learnerCount.
+- teacherCount.
+- completionCount.
+- averageProgressPercent.
+- certificateIssuedCount.
+Create/Edit/Delete Course یا Category Management جدید اضافه نکن.
+
+Screen 20 — Admin Reports
+Route: /app/admin/reports
+Component: AdminReports
+موارد الزامی:
+- تمام summary metricهای سازمان.
+- Course breakdown.
+- Cohort breakdown.
+- تمام ستون‌ها و مقدارهای HTML.
+Chart، Date Range، Export یا Custom Report Builder اضافه نکن مگر در HTML وجود داشته باشد.
+
+Screen 21 — Unauthorized
+Route: /app/unauthorized
+Component: UnauthorizedPage
+موارد الزامی:
+- عنوان دسترسی غیرمجاز.
+- توضیح نداشتن اجازه مشاهده.
+- کد نمایشی 403 در صورت وجود.
+- Action بازگشت به /app یا خانه.
+این Screen را به Login، 404 یا Error Server تبدیل نکن. لحن باید آرام، واضح و غیرسرزنش‌آمیز باشد.
+
+Interaction Contract:
+Actionهای موجود محصول که باید ظاهر و affordance مناسب داشته باشند:
+- Submit ورود.
+- خروج و انتقال به Login.
+- navigation بین Routeهای مجاز.
+- ادامه یا مشاهده دوره.
+- مشاهده جزئیات دوره.
+- بازکردن URL فعالیت Moodle.
+- استعلام گواهی از verifyUrl.
+- انتخاب دوره در پنل مدرس.
+- دانلود CSV گزارش مدرس.
+- Retry در Error State.
+- بازگشت از Unauthorized به خانه.
+هیچ Action دیگری اختراع نکن.
+
+اولویت UX هر نقش:
+فراگیر:
+- وضوح قدم بعدی.
+- مشاهده سریع پیشرفت و باقی‌مانده.
+- دسترسی روشن به دوره و گواهی.
+- کمترین بار شناختی.
+
+مدرس:
+- اسکن سریع فراگیران.
+- مشاهده progress، completion و certificate.
+- انتخاب واضح دوره.
+- Export CSV قابل پیدا کردن.
+- تراکم اطلاعات متوسط و کنترل‌شده.
+
+مدیر سازمان:
+- مشاهده سریع وضعیت کلی سازمان.
+- مقایسه course و cohort breakdown.
+- نمایش summary بدون القای مدیریت فردی کاربران.
+
+ادمین:
+- بیشترین تراکم اطلاعات، ولی همچنان خوانا.
+- تفکیک واضح فضای مدرس، سازمان و ادمین در navigation.
+- حفظ Scope summary-level.
+- پرهیز از Controlهای مدیریتی بدون API.
+
+Login:
+- اعتماد، سادگی و کاهش اصطکاک.
+- Form نقطه تمرکز.
+- فضای بصری آموزشی فقط به‌صورت مکمل.
+
+Content و Microcopy:
+- محتوای موجود را حفظ کن.
+- لحن حرفه‌ای، محترمانه و روشن باشد.
+- از متن تبلیغاتی، شعار جدید و عبارت‌های هیجانی خودداری کن.
+- اصطلاح‌های انگلیسی موجود مانند Dashboard، My Courses، Progress، Certificates، Learners، Reports، Organizations، Users و Courses را بدون تصمیم مستقل تغییر نده؛ چون HTML منبع حقیقت است.
+- متن دکمه‌ها Action-oriented و مطابق HTML باشد.
+- پیام خطا باید قابل‌فهم و غیرتخصصی باشد، ولی error code موجود را حذف نکند.
+
+خروجی مورد انتظار از Redesign:
+1. Redesign High-Fidelity همین Screen یا تمام Screenهای HTML آپلودشده.
+2. حفظ صددرصد Content Contract و Action Contract.
+3. نسخه Desktop 1440px.
+4. نسخه Tablet 768px.
+5. نسخه Mobile 390px.
+6. Design System یکپارچه برای تمام 21 Screen.
+7. Component hierarchy قابل تبدیل مستقیم به React + TypeScript.
+8. جداسازی Presentation از Data، API و Business Logic.
+9. نام‌گذاری منطقی Componentها بر اساس Component System این پرامپت.
+10. استفاده از Design Token برای color، typography، spacing، radius، shadow و breakpoint.
+11. عدم تغییر Routeها و Roleها.
+12. عدم تولید Backend، API endpoint یا داده جدید.
+13. عدم حذف navigationهای چندنقشی مدرس/سازمان و ادمین.
+14. طراحی variantهای Loading، Empty، Error، Retry، Disabled و Mobile بدون جایگزین‌کردن حالت Normal اصلی.
+
+اگر Code تولید می‌کنی:
+- خروجی Presentation-ready و قابل انتقال به React + TypeScript باشد.
+- Componentها reusable باشند.
+- از inline style پراکنده خودداری کن و token/component styling منسجم داشته باش.
+- Semantic HTML و Accessibility حفظ شود.
+- Business Logic، API call، AuthContext و Moodle integration را بازنویسی نکن.
+- داده‌های نمونه را hardcode دائمی تلقی نکن؛ UI باید props/data-driven باشد.
+- Route و Component metadata فایل ورودی حفظ شود.
+- هیچ dependency سنگین یا Design Framework جدید بدون ضرورت اضافه نکن.
+
+فرآیند کنترل نهایی قبل از تحویل:
+مرحله 1: تمام navigation itemهای HTML را با طرح مقایسه کن.
+مرحله 2: تمام عنوان‌ها، subtitleها، labelها و valueها را تطبیق بده.
+مرحله 3: تمام ستون‌های هر Table را یک‌به‌یک کنترل کن.
+مرحله 4: تمام Buttonها، Linkها، Selectها و Actionها را تطبیق بده.
+مرحله 5: Role و Route Screen را بررسی کن.
+مرحله 6: RTL و LTR isolation رشته‌های فنی را بررسی کن.
+مرحله 7: Desktop، Tablet و Mobile را کنترل کن.
+مرحله 8: Contrast، focus، keyboard و touch target را کنترل کن.
+مرحله 9: مطمئن شو قابلیت، داده، نمودار، فیلتر یا CRUD جدیدی اضافه نشده است.
+مرحله 10: مطمئن شو هیچ فیلد، ستون، Action یا navigation موجود حذف نشده است.
+
+دستور نهایی:
+اکنون فایل یا فایل‌های HTML ورودی را با رعایت کامل این قرارداد Redesign کن. محتوای هر HTML را منبع حقیقت قرار بده، تمام قابلیت‌ها و فیلدهای فعلی را حفظ کن و یک تجربه یکپارچه، آموزش‌محور، حرفه‌ای، Accessible، Responsive و کاملاً RTL برای کل Iran LMS MVP ارائه بده. بدون پرسیدن سؤال اضافی، طراحی را بر اساس Scope دقیق ورودی انجام بده و قبل از نهایی‌کردن، کنترل ده‌مرحله‌ای بالا را اجرا کن.

@@ -119,7 +119,7 @@ def main() -> int:
             if not file_path.exists():
                 fail(errors, f"Manifest references missing file: {row['file']}")
 
-    for required_doc in ["index.html", "README-FA.md", "STITCH-PROMPT-FA.md", "SCREEN-CONTRACT-FA.md"]:
+    for required_doc in ["index.html", "README-FA.md", "STITCH-PROMPT-FA.md", "STITCH-MASTER-PROMPT-ALL-SCREENS-FA.txt", "SCREEN-CONTRACT-FA.md"]:
         if not (ROOT / required_doc).exists():
             fail(errors, f"Required handoff document missing: {required_doc}")
 
