@@ -10,6 +10,15 @@ if [ -f .env ]; then
   set +a
 fi
 
+# Ports/base URLs are configurable so this health check can run against a
+# non-default deployment (e.g. alongside another Moodle on :8080).
+HTTP_PORT="${HTTP_PORT:-8080}"
+FRONTEND_PORT="${FRONTEND_PORT:-5173}"
+BACKEND_BASE="${MOODLE_WWWROOT:-http://localhost:${HTTP_PORT}}"
+FRONTEND_BASE="http://localhost:${FRONTEND_PORT}"
+# e2e-auth.mjs uses MOODLE_BASE_URL (host-local) to reach the backend.
+export MOODLE_BASE_URL="${MOODLE_BASE_URL:-http://127.0.0.1:${HTTP_PORT}}"
+
 PASS_COUNT=0
 FAIL_COUNT=0
 TEMP_PIDS=()
@@ -23,14 +32,14 @@ trap cleanup EXIT
 sudo service mariadb start >/dev/null 2>&1 || true
 sudo service redis-server start >/dev/null 2>&1 || true
 
-if ! curl -fsS http://localhost:8080/login/index.php >/dev/null 2>&1; then
-  php8.3 -d max_input_vars=5000 -d memory_limit=512M -S 0.0.0.0:8080 -t "$ROOT_DIR/moodle" >/tmp/moodle-health-server.log 2>&1 &
+if ! curl -fsS "${BACKEND_BASE}/login/index.php" >/dev/null 2>&1; then
+  php8.3 -d max_input_vars=5000 -d memory_limit=512M -S 0.0.0.0:"${HTTP_PORT}" -t "$ROOT_DIR/moodle" >/tmp/moodle-health-server.log 2>&1 &
   TEMP_PIDS+=("$!")
   sleep 2
 fi
-if ! curl -fsS http://localhost:5173/login >/dev/null 2>&1; then
+if ! curl -fsS "${FRONTEND_BASE}/login" >/dev/null 2>&1; then
   (cd frontend && npm install >/dev/null)
-  (cd frontend && npm run dev >/tmp/frontend-health-server.log 2>&1 & echo $! > /tmp/frontend-health.pid)
+  (cd frontend && npm run dev -- --port "${FRONTEND_PORT}" >/tmp/frontend-health-server.log 2>&1 & echo $! > /tmp/frontend-health.pid)
   TEMP_PIDS+=("$(cat /tmp/frontend-health.pid)")
   sleep 3
 fi
@@ -44,8 +53,8 @@ need php8.3 scripts/check-api-contract.php
 need php8.3 moodle/admin/cli/cfg.php --name=release
 need mysql -u"${MYSQL_USER:-moodle}" -p"${MYSQL_PASSWORD:-moodlepass-change-me}" -h127.0.0.1 -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='${MYSQL_DATABASE:-moodle}'"
 need redis-cli ping
-need curl -fsS http://localhost:8080/login/index.php
-need curl -fsS http://localhost:5173/login
+need curl -fsS "${BACKEND_BASE}/login/index.php"
+need curl -fsS "${FRONTEND_BASE}/login"
 
 LANGCFG=$(php8.3 moodle/admin/cli/cfg.php --name=lang)
 [ "$LANGCFG" = "fa" ] && pass "Persian language fa" || fail "Persian language fa"
@@ -63,7 +72,7 @@ need bash -lc 'cd frontend && npm run test:e2e'
 
 # Explicit route health.
 for route in /login /app/student /app/teacher /app/organization /app/admin; do
-  code=$(curl -sS -o /dev/null -w '%{http_code}' "http://localhost:5173${route}")
+  code=$(curl -sS -o /dev/null -w '%{http_code}' "${FRONTEND_BASE}${route}")
   [ "$code" = "200" ] && pass "Frontend route ${route}" || fail "Frontend route ${route} HTTP ${code}"
 done
 
