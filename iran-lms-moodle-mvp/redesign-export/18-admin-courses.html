@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوره‌ها — Iran LMS MVP</title>
+<style>:root{font-family:Vazirmatn,Tahoma,Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f3f6fb;direction:rtl}*{box-sizing:border-box}body{margin:0}a{color:#0f4c81;font-weight:800;text-decoration:none}button{font-family:inherit}.login-page{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#0f4c81,#29a3a3)}.login-card{width:min(420px,92vw);background:white;padding:32px;border-radius:22px;box-shadow:0 20px 70px rgba(0,0,0,.24);display:flex;flex-direction:column;gap:16px}.login-card h1,.page-title h1{margin:0;color:#0f4c81}.login-card p,.page-title p{margin:.35rem 0 0;color:#5d6b82}.login-card label{display:flex;flex-direction:column;gap:6px;font-weight:700}.login-card input{border:1px solid #d5ddea;border-radius:12px;padding:12px;font-size:16px}.login-card button,.user-box button,.actions button,.state-box button{border:0;border-radius:12px;background:#0f4c81;color:white;padding:12px 18px;font-weight:800;cursor:pointer}.login-card button:disabled,.actions button:disabled{opacity:.65;cursor:wait}.error,.error-state{background:#fff0f0!important;border:1px solid #ffb7b7!important;color:#9b1c1c}.hint,.muted,small{color:#718096;font-size:.92rem}.app-shell{min-height:100vh;display:grid;grid-template-columns:285px 1fr;grid-template-rows:72px 1fr}.app-header{grid-column:1/3;background:white;border-bottom:1px solid #e2e8f0;padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}.user-box{display:flex;align-items:center;gap:12px}.badge,.status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-weight:900;font-size:.82rem}.badge{background:#e6fffa;color:#09706b;border:1px solid #9ae6b4}.status.ok{background:#ecfdf3;color:#027a48;border:1px solid #abefc6}.status.warn{background:#fff7ed;color:#b54708;border:1px solid #fed7aa}.sidebar{background:#162033;color:white;padding:18px;display:flex;flex-direction:column;gap:8px;overflow:auto}.sidebar a{color:#dbe7ff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700}.sidebar a.active,.sidebar a:hover{background:#243b61;color:white}.main-content{padding:24px;overflow:auto}.panel,.center-card,.card,.state-box{background:white;border-radius:20px;padding:24px;box-shadow:0 10px 35px rgba(16,24,40,.08);margin-bottom:18px}.page-title{margin-bottom:18px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat-card{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:18px;box-shadow:0 8px 20px rgba(16,24,40,.05)}.stat-card span{display:block;color:#64748b;margin-bottom:8px}.stat-card strong{font-size:2rem;color:#0f4c81}.table-wrap{overflow:auto;background:white;border-radius:16px;border:1px solid #e2e8f0}table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:14px 16px;text-align:right;border-bottom:1px solid #edf2f7}th{background:#f8fafc;color:#475569;font-size:.88rem}tr:last-child td{border-bottom:0}.progress{height:28px;background:#e2e8f0;border-radius:999px;position:relative;overflow:hidden;min-width:120px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#0f4c81,#29a3a3)}.progress b{position:absolute;inset:0;display:grid;place-items:center;font-size:.78rem;color:#0f172a}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.top-actions{justify-content:flex-end}.state-box{display:flex;gap:12px;align-items:center}.empty-state{color:#64748b}.spinner{width:18px;height:18px;border:3px solid #dbeafe;border-top-color:#0f4c81;border-radius:999px;animation:spin 1s linear infinite}pre{direction:ltr;text-align:left;background:#0f172a;color:#d1e7ff;border-radius:12px;padding:16px;overflow:auto}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:900px){.app-shell{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}.app-header{grid-column:1;position:static;align-items:flex-start;gap:10px;padding:14px;flex-direction:column}.sidebar{grid-column:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.main-content{padding:14px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.user-box{flex-wrap:wrap}}@media(max-width:430px){.sidebar{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr}.login-card{padding:22px}.stat-card strong{font-size:1.55rem}table{min-width:620px}.main-content{padding:10px}}</style>
+</head>
+<body>
+<!-- اسکرین: دوره‌ها — نمای فعلی (قبل از بازطراحی) -->
+<div class="app-shell">
+  <header class="app-header">
+    <div><strong>Iran LMS MVP</strong><span class="muted"> زیرساخت احراز هویت React</span></div>
+    <div class="user-box">
+      <span>مدیر سامانه</span>
+      <span class="badge">ادمین</span>
+      <button>خروج</button>
+    </div>
+  </header>
+  <aside class="sidebar"><a href="/app">خانه</a><a href="/app/admin">Dashboard ادمین</a><a href="/app/admin/organizations">Organizations</a><a href="/app/admin/users">Users</a><a href="/app/admin/courses" class="active">Courses</a><a href="/app/admin/reports">Reports</a></aside>
+  <main class="main-content"><div class="page-title"><h1>دوره‌ها</h1><p>دوره‌های سازمان.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>دوره</th><th>کد</th><th>فراگیران</th><th>مدرسان</th><th>تکمیل</th><th>گواهی</th><th>پیشرفت</th></tr></thead>
+    <tbody><tr>
+      <td>دوره نمونه MVP</td><td>MVP-DEMO-101</td><td>1</td><td>1</td><td>1</td><td>1</td>
+      <td><div class="progress"><span style="width: 100%"></span><b>100٪</b></div></td>
+    </tr></tbody>
+  </table></div></main>
+</div>
+</body>
+</html>
